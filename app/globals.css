@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+/* Custom CSS Variables for Realty Legal Design System */
+:root {
+  /* Backgrounds - Soft Cream/Off-White */
+  --cream-50: #fdfcfb;
+  --cream-100: #faf8f5;
+  --cream-200: #f5f2ec;
+
+  /* Typography - Charcoal/Dark Gray */
+  --charcoal-700: #3a3a3a;
+  --charcoal-800: #2a2a2a;
+  --charcoal-900: #1a1a1a;
+
+  /* Accents - Muted Gold/Warm Beige */
+  --gold-400: #c9a961;
+  --gold-500: #b8954d;
+  --beige-400: #d4c4a8;
+
+  /* Semantic Colors */
+  --background: var(--cream-50);
+  --foreground: var(--charcoal-800);
+  --accent: var(--gold-500);
+}
+
+@theme inline {
+  /* Color Tokens */
+  --color-cream-50: var(--cream-50);
+  --color-cream-100: var(--cream-100);
+  --color-cream-200: var(--cream-200);
+  --color-charcoal-700: var(--charcoal-700);
+  --color-charcoal-800: var(--charcoal-800);
+  --color-charcoal-900: var(--charcoal-900);
+  --color-gold-400: var(--gold-400);
+  --color-gold-500: var(--gold-500);
+  --color-beige-400: var(--beige-400);
+
+  /* Semantic Tokens */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-accent: var(--accent);
+
+  /* Font Families */
+  --font-heading: var(--font-playfair);
+  --font-body: var(--font-inter);
+
+  /* Spacing - Generous white space */
+  --spacing-section: 5rem;
+  --spacing-section-sm: 3rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Typography Styles */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading), Georgia, serif;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--charcoal-900);
+}
+
+/* Focus States for Accessibility */
+*:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Smooth Transitions for Micro-interactions */
+a,
+button {
+  transition: color 0.2s ease, background-color 0.2s ease, transform 0.1s ease;
+}
+
+button:active {
+  transform: scale(0.98);
+}
