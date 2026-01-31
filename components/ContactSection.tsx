@@ -1,144 +1,125 @@
 "use client";
 
-import React, { useState } from 'react';
+import { useEffect } from 'react';
+import { getCalApi } from "@calcom/embed-react";
 import SectionHeading from './ui/SectionHeading';
-import Button from './ui/Button';
 
 export default function ContactSection() {
-    const [formData, setFormData] = useState({
-        name: '',
-        company: '',
-        email: '',
-        service: '',
-        message: ''
-    });
-
-    const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
-        setFormData({
-            ...formData,
-            [e.target.name]: e.target.value
-        });
-    };
-
-    const handleSubmit = (e: React.FormEvent) => {
-        e.preventDefault();
-        // Handle form submission (implement your logic here)
-        console.log('Form submitted:', formData);
-        alert('Thank you for your inquiry. We will contact you shortly.');
-    };
+    useEffect(() => {
+        (async function () {
+            const cal = await getCalApi();
+            cal("ui", {
+                "theme": "light",
+                "styles": { "branding": { "brandColor": "#b8954d" } },
+                "hideEventTypeDetails": false,
+                "layout": "month_view"
+            });
+        })();
+    }, []);
 
     return (
-        <section id="contact" className="py-16 lg:py-24 bg-cream-50">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" style={{paddingLeft: "1rem", paddingRight: "1rem"}}>
+        <section id="contact" className="py-16 lg:py-24 bg-gradient-to-b from-cream-100 to-cream-50">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" style={{ paddingLeft: '1rem', paddingRight: '1rem' }}>
                 <SectionHeading
-                    title="Get in Touch"
-                    subtitle="We're here to answer your questions and provide expert legal guidance"
+                    title="Schedule Your Consultation"
+                    subtitle="Book a meeting with our legal experts at your convenience"
                 />
 
-                <div className="max-w-3xl mx-auto">
-                    <div className="bg-cream-100 p-8 md:p-12 rounded-sm border border-cream-200">
-                        <div className="text-center mb-8">
-                            <p className="text-lg text-charcoal-700 mb-2">
-                                <strong>Confidential. Professional. Hassle-free.</strong>
-                            </p>
-                            <p className="text-charcoal-700">
-                                All consultations are treated with strict confidentiality
-                            </p>
+                <div className="grid lg:grid-cols-2 gap-12 mt-12 max-w-6xl mx-auto">
+                    {/* Contact Info */}
+                    <div className="space-y-8">
+                        <div>
+                            <h3 className="text-2xl font-heading font-semibold text-charcoal-900 mb-4">
+                                Why Schedule a Consultation?
+                            </h3>
+                            <ul className="space-y-3 text-charcoal-700">
+                                <li className="flex items-start">
+                                    <span className="text-gold-500 mr-2 text-xl">✓</span>
+                                    <span>Get expert legal advice tailored to your needs</span>
+                                </li>
+                                <li className="flex items-start">
+                                    <span className="text-gold-500 mr-2 text-xl">✓</span>
+                                    <span>Discuss your real estate or labour law concerns</span>
+                                </li>
+                                <li className="flex items-start">
+                                    <span className="text-gold-500 mr-2 text-xl">✓</span>
+                                    <span>Receive personalized compliance solutions</span>
+                                </li>
+                                <li className="flex items-start">
+                                    <span className="text-gold-500 mr-2 text-xl">✓</span>
+                                    <span>Free initial consultation available</span>
+                                </li>
+                            </ul>
                         </div>
 
-                        <form onSubmit={handleSubmit} className="space-y-6">
-                            <div>
-                                <label htmlFor="name" className="block text-charcoal-800 font-medium mb-2">
-                                    Full Name *
-                                </label>
-                                <input
-                                    type="text"
-                                    id="name"
-                                    name="name"
-                                    required
-                                    value={formData.name}
-                                    onChange={handleChange}
-                                    className="w-full px-4 py-3 bg-cream-50 border border-cream-200 rounded-sm focus:outline-none focus:ring-2 focus:ring-gold-500 text-charcoal-900"
-                                    placeholder="Your name"
-                                />
+                        <div className="bg-white rounded-lg shadow-md p-6">
+                            <h3 className="text-xl font-heading font-semibold text-charcoal-900 mb-4">Our Office</h3>
+                            <div className="space-y-3 text-charcoal-700">
+                                <div className="flex items-start">
+                                    <span className="text-gold-500 mr-3">📍</span>
+                                    <div>
+                                        <p className="font-medium">Bangalore Office</p>
+                                        <p className="text-sm">[Your Office Address]<br />Bangalore - 560001<br />Karnataka, India</p>
+                                    </div>
+                                </div>
+                                <div className="flex items-start">
+                                    <span className="text-gold-500 mr-3">📞</span>
+                                    <div>
+                                        <p className="font-medium">Phone</p>
+                                        <p className="text-sm">+91 XXX XXX XXXX</p>
+                                    </div>
+                                </div>
+                                <div className="flex items-start">
+                                    <span className="text-gold-500 mr-3">📧</span>
+                                    <div>
+                                        <p className="font-medium">Email</p>
+                                        <p className="text-sm">contact@realtylegal.in</p>
+                                    </div>
+                                </div>
+                                <div className="flex items-start">
+                                    <span className="text-gold-500 mr-3">🕐</span>
+                                    <div>
+                                        <p className="font-medium">Business Hours</p>
+                                        <p className="text-sm">Mon-Sat: 9:00 AM - 6:00 PM</p>
+                                    </div>
+                                </div>
                             </div>
-
-                            <div>
-                                <label htmlFor="company" className="block text-charcoal-800 font-medium mb-2">
-                                    Company Name
-                                </label>
-                                <input
-                                    type="text"
-                                    id="company"
-                                    name="company"
-                                    value={formData.company}
-                                    onChange={handleChange}
-                                    className="w-full px-4 py-3 bg-cream-50 border border-cream-200 rounded-sm focus:outline-none focus:ring-2 focus:ring-gold-500 text-charcoal-900"
-                                    placeholder="Your company (optional)"
-                                />
-                            </div>
-
-                            <div>
-                                <label htmlFor="email" className="block text-charcoal-800 font-medium mb-2">
-                                    Email Address *
-                                </label>
-                                <input
-                                    type="email"
-                                    id="email"
-                                    name="email"
-                                    required
-                                    value={formData.email}
-                                    onChange={handleChange}
-                                    className="w-full px-4 py-3 bg-cream-50 border border-cream-200 rounded-sm focus:outline-none focus:ring-2 focus:ring-gold-500 text-charcoal-900"
-                                    placeholder="your@email.com"
-                                />
-                            </div>
-
-                            <div>
-                                <label htmlFor="service" className="block text-charcoal-800 font-medium mb-2">
-                                    Service Required *
-                                </label>
-                                <select
-                                    id="service"
-                                    name="service"
-                                    required
-                                    value={formData.service}
-                                    onChange={handleChange}
-                                    className="w-full px-4 py-3 bg-cream-50 border border-cream-200 rounded-sm focus:outline-none focus:ring-2 focus:ring-gold-500 text-charcoal-900"
-                                >
-                                    <option value="">Select a service</option>
-                                    <option value="real-estate">Real Estate Law</option>
-                                    <option value="labour-law">Labour Law Compliance</option>
-                                    <option value="statutory">Statutory Compliance</option>
-                                    <option value="payroll">Payroll Management</option>
-                                    <option value="corporate">Corporate Legal Services</option>
-                                    <option value="vendor">Vendor Compliance</option>
-                                    <option value="other">Other</option>
-                                </select>
-                            </div>
-
-                            <div>
-                                <label htmlFor="message" className="block text-charcoal-800 font-medium mb-2">
-                                    Message
-                                </label>
-                                <textarea
-                                    id="message"
-                                    name="message"
-                                    rows={4}
-                                    value={formData.message}
-                                    onChange={handleChange}
-                                    className="w-full px-4 py-3 bg-cream-50 border border-cream-200 rounded-sm focus:outline-none focus:ring-2 focus:ring-gold-500 text-charcoal-900 resize-none"
-                                    placeholder="Tell us briefly about your requirements (optional)"
-                                />
-                            </div>
-
-                            <div className="text-center">
-                                <Button type="submit" variant="primary" className="w-full md:w-auto px-12 py-4 text-lg">
-                                    Submit Inquiry
-                                </Button>
-                            </div>
-                        </form>
+                        </div>
                     </div>
+
+                    {/* Cal.com Scheduling Interface */}
+                    <div className="bg-white rounded-lg shadow-lg p-6 lg:p-8">
+                        <h3 className="text-xl font-heading font-semibold text-charcoal-900 mb-4">
+                            Book Your Appointment
+                        </h3>
+                        <p className="text-charcoal-600 mb-6 text-sm">
+                            Choose a convenient time slot below. You'll receive a confirmation email with meeting details.
+                        </p>
+
+                        {/* Cal.com Embed */}
+                        <div className="cal-embed-container">
+                            <button
+                                data-cal-link="realty-legal/consultation"
+                                data-cal-config='{"layout":"month_view","theme":"light"}'
+                                className="w-full bg-gold-500 hover:bg-gold-400 text-white font-semibold px-8 py-4 rounded-md transition-colors duration-300 text-lg"
+                            >
+                                Schedule Consultation
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                {/* Additional CTA */}
+                <div className="mt-12 text-center">
+                    <p className="text-charcoal-600 mb-4">
+                        Prefer to reach out directly?
+                    </p>
+                    <a
+                        href="mailto:contact@realtylegal.in"
+                        className="inline-block text-gold-500 hover:text-gold-400 font-semibold underline"
+                    >
+                        Send us an email
+                    </a>
                 </div>
             </div>
         </section>
